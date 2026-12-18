@@ -150,6 +150,62 @@
     go(0); setInterval(function () { if (!document.hidden) go(i + 1); }, 5500);
   }
 
+
+  /* ⋮ more menu */
+  (function () {
+    var b = $(".km-dotsbtn"), m = $(".km-more"); if (!b || !m) return;
+    b.addEventListener("click", function (e) { e.stopPropagation(); m.hidden = !m.hidden; b.setAttribute("aria-expanded", !m.hidden); });
+    document.addEventListener("click", function (e) { if (!e.target.closest(".km-dots3")) { m.hidden = true; b.setAttribute("aria-expanded", "false"); } });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { m.hidden = true; b.setAttribute("aria-expanded", "false"); } });
+  })();
+
+  /* pincode */
+  (function () {
+    var PK = "km_pin", box = $("#km-pinbox"); if (!box) return;
+    var get = function () { try { return localStorage.getItem(PK) || ""; } catch (e) { return ""; } };
+    var msg = $("[data-pin-msg]"), inp = $("#km-pin-in");
+    function paint() {
+      var p = get();
+      $$("[data-pin-label]").forEach(function (l) { l.textContent = p || (l.closest(".km-dcheck") ? "your pincode" : "Enter pincode"); });
+      var eta = $("[data-pin-eta]"); if (eta && p) eta.textContent = "We deliver across India. Delivery time and charges to " + p + " are confirmed in your quote.";
+    }
+    function say(t, ok) { msg.hidden = false; msg.textContent = t; msg.className = "km-pinmsg " + (ok ? "ok" : "err"); }
+    function open() { box.hidden = false; msg.hidden = true; inp.value = get(); setTimeout(function () { inp.focus(); }, 50); try { sessionStorage.setItem("km_pin_seen", "1"); } catch (e) {} }
+    function close() { box.hidden = true; }
+    function save(p) {
+      try { localStorage.setItem(PK, p); } catch (e) {}
+      paint(); say("Pincode " + p + " saved. Delivery details will be in your quote.", true);
+      try { window.kwEvent && kwEvent("pincode_set", { label: p.slice(0, 3) }); } catch (e) {}
+      setTimeout(close, 900);
+    }
+    document.addEventListener("click", function (e) {
+      if (e.target.closest("[data-pin-open]")) open();
+      if (e.target.closest("[data-pin-close]") || e.target === box) close();
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) close(); });
+    inp.addEventListener("input", function () { inp.value = inp.value.replace(/\D/g, "").slice(0, 6); });
+    $("[data-pin-form]").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var p = inp.value.trim();
+      if (!/^[1-9][0-9]{5}$/.test(p)) { say("Please enter a valid 6-digit pincode.", false); return; }
+      save(p);
+    });
+    $("[data-pin-geo]").addEventListener("click", function () {
+      if (!navigator.geolocation) { say("Location is not available in this browser. Please type your pincode.", false); return; }
+      say("Finding your location…", true);
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        var u = "https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&lat=" + pos.coords.latitude.toFixed(4) + "&lon=" + pos.coords.longitude.toFixed(4);
+        fetch(u, { headers: { "Accept": "application/json" } }).then(function (r) { return r.json(); }).then(function (j) {
+          var p = j && j.address && String(j.address.postcode || "").replace(/\s/g, "");
+          if (/^[1-9][0-9]{5}$/.test(p)) { inp.value = p; save(p); } else say("Could not find a pincode for your location. Please type it.", false);
+        }).catch(function () { say("Could not look up your location. Please type your pincode.", false); });
+      }, function () { say("Location permission was not given. Please type your pincode.", false); }, { timeout: 10000, maximumAge: 600000 });
+    });
+    paint();
+    var first = true; try { first = !get() && !sessionStorage.getItem("km_pin_seen") && !localStorage.getItem("km_pin_skip"); } catch (e) {}
+    if (first && !/\/(cart|account)\//.test(location.pathname) && !navigator.webdriver) setTimeout(function () { if (!get()) open(); }, 3500);
+  })();
+
   paintCount(); renderCart(); searchPage(); suggest(); slider();
   document.addEventListener("kw:lead-saved", function () { if ($("[data-cart]")) { setCart([]); renderCart(); } });
 })();
