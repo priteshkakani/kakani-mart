@@ -96,7 +96,7 @@
     var sh = $("[data-shown]"); if (sh) sh.textContent = shown;
     var em = $(".km-empty", g.parentNode); if (em) em.hidden = !!shown;
   }
-  function off(c) { var i = c.querySelector(".km-img i"); return i ? parseInt(i.textContent, 10) : 0; }
+  function off(c) { var i = c.querySelector(".km-mrp i, .km-img i"); return i ? parseInt(i.textContent, 10) : 0; }
 
   /* search */
   function score(p, words) {
@@ -109,7 +109,7 @@
     return d.map(function (p) { return [score(p, w), p]; }).filter(function (x) { return x[0]; }).sort(function (a, b) { return b[0] - a[0]; }).map(function (x) { return x[1]; });
   }
   function mini(p) {
-    return '<article class="km-card"><a class="km-img" href="/p/' + p.slug + '/" style="background:' + p.col + '"><span>' + p.icon + '</span><em>SAMPLE</em>' + (p.off >= 5 ? "<i>" + p.off + "% off</i>" : "") + '</a><div class="km-cb"><a class="km-cn" href="/p/' + p.slug + '/">' + esc(p.name) + '</a><small>' + esc(p.s) + ' · Sample brand</small><div class="km-pr"><b>' + inr(p.price) + '</b><s>' + inr(p.mrp) + '</s></div><small class="km-gst">+' + p.gst + '% GST · per ' + esc(p.unit) + '</small><button class="km-btn km-add" type="button" data-add="' + p.id + '">Add to quote cart</button></div></article>';
+    return '<article class="km-card"><button type="button" class="km-wish" data-wish="' + p.id + '" aria-label="Wishlist">♡</button><a class="km-img km-pod" href="/p/' + p.slug + '/" style="--c:' + p.col + '"><span>' + p.icon + '</span><em>SAMPLE</em></a><div class="km-cb"><a class="km-cn" href="/p/' + p.slug + '/">' + esc(p.name) + '</a><small>' + esc(p.s) + ' · Sample brand</small><div class="km-pr"><b>' + inr(p.price) + '</b><s>' + inr(p.mrp) + '</s></div><small class="km-gst">+' + p.gst + '% GST · per ' + esc(p.unit) + '</small><button class="km-btn km-add" type="button" data-add="' + p.id + '">Add to quote cart</button></div></article>';
   }
   function searchPage() {
     var g = $("[data-search-grid]"); if (!g) return;
@@ -118,7 +118,7 @@
     data().then(function (d) {
       var r = q ? find(q, d) : d.slice(0, 40);
       var h = $("[data-sq]"); if (h) h.textContent = q ? r.length + ' results for "' + q + '"' : "All products";
-      g.innerHTML = r.map(mini).join("");
+      g.innerHTML = r.map(mini).join(""); if (window.kmPaintWish) kmPaintWish();
       $("[data-search-empty]").hidden = !!r.length;
       try { window.dataLayer && q && dataLayer.push({ event: "search", search_term: q }); } catch (e) {}
     });
@@ -205,6 +205,63 @@
     var first = true; try { first = !get() && !sessionStorage.getItem("km_pin_seen") && !localStorage.getItem("km_pin_skip"); } catch (e) {}
     if (first && !/\/(cart|account)\//.test(location.pathname) && !navigator.webdriver) setTimeout(function () { if (!get()) open(); }, 3500);
   })();
+
+  /* v3: wishlist, recently viewed, journey, carousels, hero, cities, account */
+  var WK = "km_wish", RK = "km_recent", CK = "km_city";
+  function ls(k, d) { try { return JSON.parse(localStorage.getItem(k) || d); } catch (e) { return JSON.parse(d); } }
+  function lset(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function paintWish() { var w = ls(WK, "[]"); $$("[data-wish]").forEach(function (b) { var on = w.indexOf(b.getAttribute("data-wish")) >= 0; b.classList.toggle("on", on); b.textContent = on ? "♥" : "♡"; b.setAttribute("aria-pressed", on); }); }
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest("[data-wish]"); if (!b) return;
+    ev.preventDefault();
+    var id = b.getAttribute("data-wish"), w = ls(WK, "[]"), i = w.indexOf(id);
+    if (i >= 0) w.splice(i, 1); else w.unshift(id);
+    lset(WK, w.slice(0, 100)); paintWish(); toast(i >= 0 ? "Removed from wishlist" : 'Saved to wishlist <a href="/account/#wishlist">View</a>');
+  });
+  (function () { var m = $("main[data-pid]"); if (!m) return; var id = m.getAttribute("data-pid"), r = ls(RK, "[]").filter(function (x) { return x !== id; }); r.unshift(id); lset(RK, r.slice(0, 12)); })();
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("[data-scroll]"); if (!a) return;
+    var r = document.getElementById(a.getAttribute("data-scroll")); if (r) r.scrollBy({ left: (+a.getAttribute("data-dir")) * r.clientWidth * 0.85, behavior: "smooth" });
+  });
+  (function () {
+    var s = $("#km-slides3"); if (!s) return;
+    var n = s.children.length, i = 0, dots = $(".km-hdots"), tabs = $$(".km-stab"), t;
+    for (var k = 0; k < n; k++) { var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Slide " + (k + 1)); b.dataset.i = k; dots.appendChild(b); }
+    function go(j) { i = (j + n) % n; s.style.transform = "translateX(" + (-100 * i) + "%)"; $$("button", dots).forEach(function (d, x) { d.classList.toggle("on", x === i); }); tabs.forEach(function (d, x) { d.classList.toggle("on", x === i); }); }
+    function auto() { clearInterval(t); t = setInterval(function () { if (!document.hidden) go(i + 1); }, 6000); }
+    dots.addEventListener("click", function (e) { if (e.target.dataset.i) { go(+e.target.dataset.i); auto(); } });
+    tabs.forEach(function (b) { b.addEventListener("click", function () { go(+b.dataset.slide); auto(); }); b.addEventListener("mouseenter", function () { go(+b.dataset.slide); auto(); }); });
+    $(".km-hprev").addEventListener("click", function () { go(i - 1); auto(); });
+    $(".km-hnext").addEventListener("click", function () { go(i + 1); auto(); });
+    go(0); auto();
+  })();
+  (function () {
+    var cs = $$("[data-city]"); if (!cs.length) return;
+    var cur = ls(CK, '""') || "Delhi-NCR";
+    function paint() { cs.forEach(function (c) { c.classList.toggle("on", c.getAttribute("data-city") === cur); }); }
+    cs.forEach(function (c) { c.addEventListener("click", function () { cur = c.getAttribute("data-city"); lset(CK, cur); paint(); toast("Delivery city set to " + cur + ". Add your pincode for exact delivery details."); }); });
+    paint();
+  })();
+  function tileHTML(p) { return '<a class="km-jt" href="/p/' + p.slug + '/"><span class="km-pod" style="--c:' + p.col + '"><span>' + p.icon + '</span></span>' + esc(p.name) + "</a>"; }
+  function renderJourney() {
+    var r = ls(RK, "[]"), w = ls(WK, "[]");
+    if (!r.length && !w.length && !$("[data-acc-cart]") && !$("[data-wish-grid]")) return;
+    data().then(function (d) {
+      var by = {}; d.forEach(function (p) { by[p.id] = p; });
+      var rec = r.map(function (id) { return by[id]; }).filter(Boolean);
+      var j = $("[data-journey]");
+      if (j && rec.length) { $("[data-journey-row]").innerHTML = rec.slice(0, 8).map(tileHTML).join(""); j.hidden = false; }
+      var rh = $("[data-related-h]"); if (rh && rec.length) rh.textContent = "Related to items you have viewed";
+      var wg = $("[data-wish-grid]");
+      if (wg) { var ws = w.map(function (id) { return by[id]; }).filter(Boolean); wg.innerHTML = ws.map(mini).join(""); $("[data-wish-empty]").hidden = !!ws.length; paintWish(); }
+      var rg = $("[data-recent-grid]");
+      if (rg) { rg.innerHTML = rec.map(mini).join(""); $("[data-recent-empty]").hidden = !!rec.length; paintWish(); }
+      var ac = $("[data-acc-cart]"); if (ac) ac.textContent = getCart().reduce(function (a, x) { return a + x.q; }, 0);
+    });
+  }
+  (function () { var p; try { p = localStorage.getItem("km_pin"); } catch (e) {} var st = $("[data-pin-status]"); if (st && p) { st.textContent = "Deliver to " + p; var em = st.parentNode.querySelector("em"); if (em) em.textContent = "Change location ›"; } })();
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".km-pinrow button")) setTimeout(function () { var p; try { p = localStorage.getItem("km_pin"); } catch (x) {} var st = $("[data-pin-status]"); if (st && p) st.textContent = "Deliver to " + p; }, 50); });
+  window.kmPaintWish = paintWish; paintWish(); renderJourney();
 
   paintCount(); renderCart(); searchPage(); suggest(); slider();
   document.addEventListener("kw:lead-saved", function () { if ($("[data-cart]")) { setCart([]); renderCart(); } });
