@@ -499,3 +499,106 @@ body.km { background: var(--km-bg); color: var(--km-ink); font-family: Inter, sy
 .km-appbox { display: flex; justify-content: space-between; gap: 20px; align-items: center; } .km-appart { font-size: 6rem; }
 @media (max-width: 700px) { .km-appart { display: none; } }
 .km-foot .km-store { display: inline-flex !important; padding: 7px 14px; color: #fff !important; } .km-foot .km-apps { margin: 0; }
+
+/* ===== product page v3 + checkout ===== */
+.km-pd3 { display: grid; grid-template-columns: 1.05fr 1fr; gap: 28px; background: #fff; border-radius: 14px; padding: 22px; }
+.km-galw { display: grid; grid-template-columns: 76px 1fr; gap: 12px; align-self: start; position: sticky; top: 190px; }
+.km-thumbs { display: flex; flex-direction: column; gap: 10px; }
+.km-thumb { width: 72px; height: 72px; border-radius: 10px; border: 2px solid var(--km-line); background: radial-gradient(circle at 50% 42%, #fff 0 25%, var(--c) 60%); font-size: 2rem; cursor: pointer; }
+.km-thumb span { display: inline-block; } .km-thumb.on { border-color: var(--km-red); }
+.km-pdp3 .km-gal { position: relative; aspect-ratio: 1; border-radius: 14px; max-height: 520px; }
+.km-pdp3 .km-gal > span { font-size: 10rem; transition: transform .3s; }
+.km-pdp3 .km-gal em { position: absolute; top: 14px; left: 14px; z-index: 2; background: rgba(0,0,0,.75); color: #fff; font-style: normal; font-weight: 700; font-size: .75rem; padding: 3px 8px; border-radius: 5px; }
+.km-wish-g { top: 14px; right: 14px; width: 42px; height: 42px; font-size: 1.3rem; }
+.km-pdp3 h1 { font-size: 1.55rem !important; }
+.km-stars { color: #f59e0b; letter-spacing: 1px; } .km-revlink { color: #1d4ed8; text-decoration: none; font-size: .88rem; }
+.km-pbox { border-bottom: 1px solid var(--km-line); padding-bottom: 10px; }
+.km-pr-big small { font-size: .95rem; color: #4b5563; font-weight: 500; }
+.km-pbox .km-mrp { font-size: .92rem; } .km-pbox .km-mrp span { color: #374151; }
+.km-offers { background: #f0fdf4; border: 1px dashed #86efac; border-radius: 10px; padding: 10px 14px; margin: 12px 0; }
+.km-offers h3, .km-tiers h3 { font-size: .95rem; margin: 0 0 6px; } .km-offers small, .km-tiers small { color: #6b7280; font-weight: 400; }
+.km-offers ul { margin: 0; padding-left: 18px; font-size: .88rem; } .km-offers li { margin: 4px 0; }
+.km-tierrow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.km-tier { border: 1px solid var(--km-line); background: #fff; border-radius: 10px; padding: 8px 6px; font: inherit; cursor: pointer; text-align: center; }
+.km-tier b { display: block; font-size: .82rem; } .km-tier span { font-size: .85rem; } .km-tier i { display: block; font-style: normal; color: #15803d; font-size: .74rem; font-weight: 700; }
+.km-tier.on { border-color: var(--km-red); background: #fef2f2; }
+.km-buy3 { display: flex; gap: 10px; align-items: center; margin: 14px 0; flex-wrap: wrap; }
+.km-qty { display: inline-flex; border: 1px solid #d1d5db; border-radius: 8px; overflow: hidden; }
+.km-qty button { width: 36px; border: 0; background: #f3f4f6; font-size: 1.2rem; cursor: pointer; }
+.km-qty input { width: 64px; border: 0; text-align: center; font: inherit; font-weight: 700; padding: 9px 0; -moz-appearance: textfield; }
+.km-qty input::-webkit-inner-spin-button { -webkit-appearance: none; }
+.km-addbig, .km-buynow { flex: 1; padding: 12px; font-size: .95rem; min-width: 140px; }
+.km-addbig { width: auto; margin: 0; }
+.km-benefits { display: flex; gap: 18px; flex-wrap: wrap; font-size: .85rem; color: #374151; margin-top: 8px; } .km-benefits span { display: flex; align-items: center; gap: 6px; } .km-benefits .ico { color: var(--km-red); }
+.km-pdgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.km-pdgrid .km-desc, .km-pdgrid .km-bulkcta { grid-column: 1 / -1; }
+.km-hl3 { padding-left: 18px; line-height: 1.8; }
+.km-bulkcta { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: linear-gradient(110deg, #fff1f2, #fff); border: 1px solid #fecaca; }
+.km-cmpw { overflow-x: auto; }
+.km-cmp { width: 100%; border-collapse: collapse; font-size: .88rem; min-width: 720px; }
+.km-cmp th, .km-cmp td { border: 1px solid var(--km-line); padding: 8px; text-align: center; vertical-align: top; }
+.km-cmp td:first-child, .km-cmp th:first-child { text-align: left; background: #f9fafb; font-weight: 700; width: 120px; }
+.km-cmp th a { text-decoration: none; font-weight: 600; display: block; } .km-cmp th:nth-child(2) { background: #fef2f2; }
+.km-cmpi { width: 80px; height: 80px; border-radius: 10px; margin: 0 auto 6px; font-size: 2.2rem; }
+.km-cmp .km-add { margin: 0; }
+.km-rgrid { display: grid; grid-template-columns: 180px 1fr 220px; gap: 20px; align-items: center; margin-bottom: 14px; }
+.km-rsum { text-align: center; } .km-rsum b { font-size: 2.6rem; display: block; } .km-rsum span { color: #f59e0b; font-size: 1.2rem; } .km-rsum small { display: block; color: #6b7280; }
+.km-rbars div { display: grid; grid-template-columns: 34px 1fr 30px; gap: 8px; align-items: center; font-size: .85rem; margin: 4px 0; }
+.km-rbars i { display: block; height: 8px; background: #f3f4f6; border-radius: 4px; overflow: hidden; } .km-rbars em { display: block; height: 100%; background: #16a34a; }
+.km-rcta { text-align: center; }
+.km-revform { background: #f9fafb; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+.km-revform label { display: block; font-weight: 600; font-size: .86rem; margin: 8px 0; } .km-revform input, .km-revform textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; border: 1px solid #d1d5db; border-radius: 8px; padding: 9px; font: inherit; }
+.km-rstarsin button { background: none; border: 0; font-size: 2rem; color: #f59e0b; cursor: pointer; padding: 0 2px; }
+.km-rev { border-top: 1px solid var(--km-line); padding: 12px 0; } .km-rev p { margin: 6px 0; } .km-rev small { color: #6b7280; }
+.km-rbadge { background: #16a34a; color: #fff; font-weight: 700; font-size: .8rem; padding: 2px 7px; border-radius: 5px; }
+.km-faq3 details { border-bottom: 1px solid var(--km-line); padding: 10px 0; } .km-faq3 summary { cursor: pointer; font-weight: 600; } .km-faq3 p { color: #374151; margin: 8px 0 0; }
+.km-sticky { display: none; }
+.km-green { color: #15803d !important; }
+.km-steps3 { display: flex; list-style: none; padding: 0; margin: 10px 0 14px; gap: 0; max-width: 520px; counter-reset: st; }
+.km-steps3 li { flex: 1; position: relative; text-align: center; font-weight: 600; font-size: .9rem; color: #9ca3af; padding-top: 30px; counter-increment: st; }
+.km-steps3 li::before { content: counter(st); position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 24px; height: 24px; border-radius: 50%; background: #e5e7eb; color: #fff; display: grid; place-items: center; font-size: .8rem; z-index: 1; }
+.km-steps3 li::after { content: ""; position: absolute; top: 11px; left: -50%; right: 50%; height: 3px; background: #e5e7eb; }
+.km-steps3 li:first-child::after { display: none; }
+.km-steps3 li.on, .km-steps3 li.done { color: #111827; } .km-steps3 li.on::before { background: var(--km-red); } .km-steps3 li.done::before { background: #16a34a; content: "✓"; } .km-steps3 li.done::after, .km-steps3 li.on::after { background: #16a34a; }
+.km-cartp h1 small { font-size: .95rem; color: #6b7280; font-weight: 400; }
+.km-ci3 { display: grid; grid-template-columns: 110px 1fr; gap: 14px; background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 10px; }
+.km-ciimg { width: 110px; height: 110px; border-radius: 10px; font-size: 3rem; text-decoration: none; }
+.km-cid > a { font-weight: 700; text-decoration: none; } .km-cid small { display: block; color: #6b7280; }
+.km-bulkt { background: #dcfce7; color: #15803d; font-style: normal; font-size: .72rem; font-weight: 700; padding: 1px 6px; border-radius: 4px; }
+.km-ciact { display: flex; gap: 16px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+.km-coupon { background: #fff; border-radius: 10px; padding: 14px; margin-bottom: 12px; } .km-coupon h2 { font-size: 1rem !important; margin-bottom: 8px !important; }
+.km-coupon form { display: flex; border: 1px solid #d1d5db; border-radius: 8px; overflow: hidden; } .km-coupon input { flex: 1; border: 0; padding: 9px 10px; font: inherit; text-transform: uppercase; min-width: 0; }
+.km-coupon form button { border: 0; background: #fde2e3; color: var(--km-red); font-weight: 800; padding: 0 14px; cursor: pointer; }
+.km-clist { padding-left: 0; list-style: none; font-size: .84rem; } .km-clist li { margin: 6px 0; } .km-coupon small { color: #6b7280; }
+.km-save { background: #dcfce7; color: #15803d; font-weight: 700; padding: 8px; border-radius: 8px; text-align: center; font-size: .86rem; display: block !important; }
+.km-save[hidden] { display: none !important; }
+.km-sum p { margin: 8px 0; } .km-sum .km-btn { margin-top: 10px; }
+.km-rfqbox { background: #fff; border-radius: 12px; padding: 12px 14px; margin-top: 12px; } .km-rfqbox summary { cursor: pointer; font-weight: 600; color: #1d4ed8; }
+.km-addr { display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; align-items: start; border: 1px solid var(--km-line); border-radius: 10px; padding: 12px; margin-bottom: 10px; cursor: pointer; }
+.km-addr small { display: block; color: #4b5563; margin-top: 2px; } .km-def { background: #f3f4f6; font-style: normal; font-size: .72rem; padding: 1px 6px; border-radius: 4px; color: #4b5563; }
+.km-addr:has(input:checked) { border-color: var(--km-red); background: #fff7f7; }
+.km-addrf label, .km-addrf .km-2 label { display: block; font-size: .86rem; font-weight: 600; margin-bottom: 10px; }
+.km-addrf input:not([type=checkbox]), .km-addrf select { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; border: 1px solid #d1d5db; border-radius: 8px; padding: 10px; font: inherit; background: #fff; }
+.km-collapsed .km-addrf, .km-collapsed [data-addr-new] { display: none; }
+.km-paym { display: grid; grid-template-columns: 22px 1fr; gap: 10px; border: 1px solid var(--km-line); border-radius: 10px; padding: 12px; margin-bottom: 10px; cursor: pointer; }
+.km-paym:has(input:checked) { border-color: var(--km-red); background: #fff7f7; } .km-paym small { display: block; color: #4b5563; font-size: .84rem; margin-top: 2px; }
+.km-paym em { font-style: normal; font-size: .72rem; background: #f3f4f6; color: #6b7280; padding: 2px 6px; border-radius: 4px; margin-left: 6px; }
+.km-off { opacity: .6; cursor: not-allowed; }
+.km-revieww { border-top: 1px solid var(--km-line); margin-top: 12px; padding-top: 8px; } .km-revieww h3 { font-size: 1rem; }
+.km-coi { display: grid; grid-template-columns: 48px 1fr auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #f3f4f6; }
+.km-coi .km-pod { width: 48px; height: 48px; border-radius: 8px; font-size: 1.4rem; } .km-coi small { display: block; color: #6b7280; }
+.km-orderp .km-coi { grid-template-columns: 1fr auto; }
+.km-coconsent { margin: 12px 0; font-size: .88rem; }
+.km-okbox { display: flex; gap: 16px; align-items: flex-start; background: #f0fdf4; border: 1px solid #86efac; } .km-okbox > span { font-size: 2.6rem; } .km-okbox h1 { margin: 0 !important; }
+.km-okbox code, .km-order code { background: #fff; border: 1px solid var(--km-line); padding: 1px 6px; border-radius: 4px; }
+.km-ost-big { background: #fff; border-radius: 12px; padding: 16px 8px 14px !important; margin: 12px 0 !important; }
+@media (max-width: 900px) {
+  .km-pd3 { grid-template-columns: 1fr; padding: 14px; } .km-galw { position: static; grid-template-columns: 1fr; } .km-thumbs { flex-direction: row; order: 2; }
+  .km-pdp3 .km-gal > span { font-size: 7rem; } .km-pdgrid { grid-template-columns: 1fr; } .km-rgrid { grid-template-columns: 1fr; }
+  .km-tierrow { grid-template-columns: repeat(2, 1fr); }
+  .km-sticky { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; box-shadow: 0 -4px 14px rgba(0,0,0,.12); padding: 10px 12px; gap: 8px; align-items: center; }
+  .km-sticky > div { flex: 1; } .km-sticky .km-btn { margin: 0; width: auto; padding: 10px 12px; }
+  .km-pdp3 { padding-bottom: 80px; } .km-pdp3 ~ .km-wa { bottom: 84px; }
+  .km-ci3 { grid-template-columns: 76px 1fr; } .km-ciimg { width: 76px; height: 76px; font-size: 2rem; }
+  .km-addr { grid-template-columns: 22px 1fr; } .km-addr .km-btn { grid-column: 1 / -1; }
+}
