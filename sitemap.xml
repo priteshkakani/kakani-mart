@@ -1,7 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://kakanimart.com/about/</loc></url>
+  <url><loc>https://kakanimart.com/agriculture/garden-tools/</loc></url>
+  <url><loc>https://kakanimart.com/agriculture/</loc></url>
+  <url><loc>https://kakanimart.com/agriculture/irrigation/</loc></url>
+  <url><loc>https://kakanimart.com/agriculture/sprayers/</loc></url>
+  <url><loc>https://kakanimart.com/automotive/auto-care/</loc></url>
+  <url><loc>https://kakanimart.com/automotive/garage/</loc></url>
+  <url><loc>https://kakanimart.com/automotive/</loc></url>
+  <url><loc>https://kakanimart.com/best-deals/</loc></url>
   <url><loc>https://kakanimart.com/bulk-order/</loc></url>
+  <url><loc>https://kakanimart.com/buying-guide/</loc></url>
   <url><loc>https://kakanimart.com/categories/</loc></url>
   <url><loc>https://kakanimart.com/cleaning/chemicals/</loc></url>
   <url><loc>https://kakanimart.com/cleaning/equipment/</loc></url>
@@ -18,11 +27,25 @@
   <url><loc>https://kakanimart.com/hand-tools/screwdrivers/</loc></url>
   <url><loc>https://kakanimart.com/hand-tools/spanners/</loc></url>
   <url><loc>https://kakanimart.com/hand-tools/tool-kits/</loc></url>
+  <url><loc>https://kakanimart.com/help/cancellation-and-return/</loc></url>
+  <url><loc>https://kakanimart.com/help/</loc></url>
+  <url><loc>https://kakanimart.com/help/order-tracking/</loc></url>
+  <url><loc>https://kakanimart.com/help/payment-options/</loc></url>
+  <url><loc>https://kakanimart.com/help/refund/</loc></url>
   <url><loc>https://kakanimart.com/how-it-works/</loc></url>
   <url><loc>https://kakanimart.com/hvac/coolers/</loc></url>
   <url><loc>https://kakanimart.com/hvac/fans/</loc></url>
   <url><loc>https://kakanimart.com/hvac/</loc></url>
   <url><loc>https://kakanimart.com/</loc></url>
+  <url><loc>https://kakanimart.com/industry/agriculture/</loc></url>
+  <url><loc>https://kakanimart.com/industry/construction/</loc></url>
+  <url><loc>https://kakanimart.com/industry/hospitals/</loc></url>
+  <url><loc>https://kakanimart.com/industry/hotels-and-restaurants/</loc></url>
+  <url><loc>https://kakanimart.com/industry/</loc></url>
+  <url><loc>https://kakanimart.com/industry/manufacturing/</loc></url>
+  <url><loc>https://kakanimart.com/industry/offices/</loc></url>
+  <url><loc>https://kakanimart.com/industry/schools-and-colleges/</loc></url>
+  <url><loc>https://kakanimart.com/industry/warehousing/</loc></url>
   <url><loc>https://kakanimart.com/lab/</loc></url>
   <url><loc>https://kakanimart.com/lab/measuring/</loc></url>
   <url><loc>https://kakanimart.com/lab/meters/</loc></url>
@@ -38,10 +61,15 @@
   <url><loc>https://kakanimart.com/packaging/</loc></url>
   <url><loc>https://kakanimart.com/packaging/tapes/</loc></url>
   <url><loc>https://kakanimart.com/packaging/wraps/</loc></url>
+  <url><loc>https://kakanimart.com/pantry/appliances/</loc></url>
+  <url><loc>https://kakanimart.com/pantry/beverages/</loc></url>
+  <url><loc>https://kakanimart.com/pantry/disposables/</loc></url>
+  <url><loc>https://kakanimart.com/pantry/</loc></url>
   <url><loc>https://kakanimart.com/plumbing/bath/</loc></url>
   <url><loc>https://kakanimart.com/plumbing/</loc></url>
   <url><loc>https://kakanimart.com/plumbing/pipes/</loc></url>
   <url><loc>https://kakanimart.com/plumbing/valves/</loc></url>
+  <url><loc>https://kakanimart.com/popular-searches/</loc></url>
   <url><loc>https://kakanimart.com/power-tools/blowers/</loc></url>
   <url><loc>https://kakanimart.com/power-tools/drills/</loc></url>
   <url><loc>https://kakanimart.com/power-tools/grinders/</loc></url>
@@ -52,6 +80,56 @@
   <url><loc>https://kakanimart.com/pumps/motors/</loc></url>
   <url><loc>https://kakanimart.com/pumps/pressure/</loc></url>
   <url><loc>https://kakanimart.com/pumps/water-pumps/</loc></url>
+  <url><loc>https://kakanimart.com/s/air-compressor/</loc></url>
+  <url><loc>https://kakanimart.com/s/air-cooler/</loc></url>
+  <url><loc>https://kakanimart.com/s/angle-grinder/</loc></url>
+  <url><loc>https://kakanimart.com/s/ball-valve/</loc></url>
+  <url><loc>https://kakanimart.com/s/brush-cutter/</loc></url>
+  <url><loc>https://kakanimart.com/s/bubble-wrap/</loc></url>
+  <url><loc>https://kakanimart.com/s/chain-pulley-block/</loc></url>
+  <url><loc>https://kakanimart.com/s/circular-saw/</loc></url>
+  <url><loc>https://kakanimart.com/s/clamp-meter/</loc></url>
+  <url><loc>https://kakanimart.com/s/copier-paper/</loc></url>
+  <url><loc>https://kakanimart.com/s/cordless-drill/</loc></url>
+  <url><loc>https://kakanimart.com/s/corrugated-box/</loc></url>
+  <url><loc>https://kakanimart.com/s/cpvc-pipe/</loc></url>
+  <url><loc>https://kakanimart.com/s/exhaust-fan/</loc></url>
+  <url><loc>https://kakanimart.com/s/floor-cleaner/</loc></url>
+  <url><loc>https://kakanimart.com/s/floor-jack/</loc></url>
+  <url><loc>https://kakanimart.com/s/heat-gun/</loc></url>
+  <url><loc>https://kakanimart.com/s/house-wire/</loc></url>
+  <url><loc>https://kakanimart.com/s/induction-motor/</loc></url>
+  <url><loc>https://kakanimart.com/s/knapsack-sprayer/</loc></url>
+  <url><loc>https://kakanimart.com/s/led-batten/</loc></url>
+  <url><loc>https://kakanimart.com/s/led-flood-light/</loc></url>
+  <url><loc>https://kakanimart.com/s/marble-cutter/</loc></url>
+  <url><loc>https://kakanimart.com/s/mcb/</loc></url>
+  <url><loc>https://kakanimart.com/s/measuring-tape/</loc></url>
+  <url><loc>https://kakanimart.com/s/monoblock-pump/</loc></url>
+  <url><loc>https://kakanimart.com/s/multimeter/</loc></url>
+  <url><loc>https://kakanimart.com/s/n95-mask/</loc></url>
+  <url><loc>https://kakanimart.com/s/nitrile-gloves/</loc></url>
+  <url><loc>https://kakanimart.com/s/office-chair/</loc></url>
+  <url><loc>https://kakanimart.com/s/packing-tape/</loc></url>
+  <url><loc>https://kakanimart.com/s/pallet-truck/</loc></url>
+  <url><loc>https://kakanimart.com/s/pedestal-fan/</loc></url>
+  <url><loc>https://kakanimart.com/s/plier/</loc></url>
+  <url><loc>https://kakanimart.com/s/pressure-washer/</loc></url>
+  <url><loc>https://kakanimart.com/s/rccb/</loc></url>
+  <url><loc>https://kakanimart.com/s/reflective-jacket/</loc></url>
+  <url><loc>https://kakanimart.com/s/safety-helmet/</loc></url>
+  <url><loc>https://kakanimart.com/s/safety-shoes/</loc></url>
+  <url><loc>https://kakanimart.com/s/screwdriver-set/</loc></url>
+  <url><loc>https://kakanimart.com/s/socket-set/</loc></url>
+  <url><loc>https://kakanimart.com/s/spanner-set/</loc></url>
+  <url><loc>https://kakanimart.com/s/stretch-film/</loc></url>
+  <url><loc>https://kakanimart.com/s/submersible-pump/</loc></url>
+  <url><loc>https://kakanimart.com/s/tool-kit/</loc></url>
+  <url><loc>https://kakanimart.com/s/vacuum-cleaner/</loc></url>
+  <url><loc>https://kakanimart.com/s/vernier-caliper/</loc></url>
+  <url><loc>https://kakanimart.com/s/water-dispenser/</loc></url>
+  <url><loc>https://kakanimart.com/s/welding-electrode/</loc></url>
+  <url><loc>https://kakanimart.com/s/welding-machine/</loc></url>
   <url><loc>https://kakanimart.com/safety/gloves/</loc></url>
   <url><loc>https://kakanimart.com/safety/helmets/</loc></url>
   <url><loc>https://kakanimart.com/safety/</loc></url>
@@ -60,4 +138,9 @@
   <url><loc>https://kakanimart.com/safety/vests/</loc></url>
   <url><loc>https://kakanimart.com/sell/</loc></url>
   <url><loc>https://kakanimart.com/terms/</loc></url>
+  <url><loc>https://kakanimart.com/track-quote/</loc></url>
+  <url><loc>https://kakanimart.com/welding/consumables/</loc></url>
+  <url><loc>https://kakanimart.com/welding/</loc></url>
+  <url><loc>https://kakanimart.com/welding/machines/</loc></url>
+  <url><loc>https://kakanimart.com/welding/welding-ppe/</loc></url>
 </urlset>
