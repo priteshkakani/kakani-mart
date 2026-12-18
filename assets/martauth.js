@@ -166,7 +166,7 @@
   async function myOrders(user) {
     var q = FB.FS.query(FB.FS.collection(FB.db, "leads"), FB.FS.where("uid", "==", user.uid));
     var rows = (await FB.FS.getDocs(q)).docs.map(function (d) { return d.data(); })
-      .filter(function (r) { return /^mart-/.test(r.form || ""); })
+      .filter(function (r) { return /^mart-/.test(r.form || "") && r.form !== "mart-order"; })
       .sort(function (a, b) { return ((b.createdAt && b.createdAt.seconds) || 0) - ((a.createdAt && a.createdAt.seconds) || 0); });
     return rows;
   }

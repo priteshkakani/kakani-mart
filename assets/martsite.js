@@ -30,7 +30,7 @@
     var b = ev.target.closest && ev.target.closest("[data-add]");
     if (b) {
       var qi = $("[data-qty]"), q = 1;
-      if (qi && b.closest(".km-buy")) q = Math.max(parseInt(qi.min || "1", 10), parseInt(qi.value || "1", 10) || 1);
+      if (qi && b.closest(".km-buy, .km-buy3, .km-sticky")) q = Math.max(parseInt(qi.min || "1", 10), parseInt(qi.value || "1", 10) || 1);
       add(b.getAttribute("data-add"), q);
       b.classList.add("added"); b.textContent = "✓ Added"; setTimeout(function () { b.classList.remove("added"); b.textContent = "Add to quote cart"; }, 1600);
       return;
@@ -43,7 +43,7 @@
 
   /* cart page */
   function renderCart() {
-    var box = $("[data-cart]"); if (!box) return;
+    var box = $("[data-cart]"); if (!box || $("[data-summary]")) return;
     data().then(function (d) {
       var by = {}; d.forEach(function (p) { by[p.id] = p; });
       var c = getCart().filter(function (i) { return by[i.id]; });
