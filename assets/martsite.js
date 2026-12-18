@@ -266,3 +266,39 @@
   paintCount(); renderCart(); searchPage(); suggest(); slider();
   document.addEventListener("kw:lead-saved", function () { if ($("[data-cart]")) { setCart([]); renderCart(); } });
 })();
+/* ---- App install (PWA) ---- */
+(function () {
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || /^(127\.0\.0\.1|localhost)$/.test(location.hostname))) {
+    var reg = function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); };
+    if (document.readyState === "complete") reg(); else window.addEventListener("load", reg);
+  }
+  var deferred = null;
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+  function help(html) { each("[data-km-help]", function (h) { h.innerHTML = html; h.hidden = false; }); }
+  function installed() { each("[data-km-installed]", function (n) { n.hidden = false; }); }
+  if (standalone) installed();
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; document.documentElement.classList.add("kh-can-install"); });
+  window.addEventListener("appinstalled", function () { deferred = null; installed(); try { window.dataLayer && dataLayer.push({ event: "app_installed" }); } catch (_) {} });
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest("[data-km-install]");
+    if (!b) return;
+    var want = b.getAttribute("data-km-install");
+    try { window.dataLayer && dataLayer.push({ event: "app_install_click", platform: want }); } catch (_) {}
+    if (standalone) { installed(); return; }
+    if (deferred) {
+      deferred.prompt();
+      deferred.userChoice.then(function (c) { if (c && c.outcome === "accepted") installed(); deferred = null; });
+      return;
+    }
+    if (want === "ios" || isIOS) {
+      help(isIOS ? "<b>On iPhone / iPad:</b> tap the <b>Share</b> button in Safari (square with an arrow), then <b>Add to Home Screen</b> and <b>Add</b>."
+        : "<b>For iPhone / iPad:</b> scan the QR code with your iPhone camera, open the page in <b>Safari</b>, tap <b>Share</b>, then <b>Add to Home Screen</b>.");
+    } else {
+      help(/Android/.test(ua) ? "<b>On Android:</b> tap <b>&#8942;</b> at the top right of Chrome, then <b>Install app</b> or <b>Add to Home screen</b>."
+        : "<b>For Android:</b> scan the QR code with your phone, open it in <b>Chrome</b>, then tap <b>&#8942;</b> and <b>Install app</b>. On this computer you can also install it from the install icon in Chrome's address bar.");
+    }
+  });
+})();

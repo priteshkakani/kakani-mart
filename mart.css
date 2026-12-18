@@ -491,3 +491,11 @@ body.km { background: var(--km-bg); color: var(--km-ink); font-family: Inter, sy
 .km-cartlogin { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 10px 12px; font-size: .88rem; margin: 0 0 12px; }
 .km-pform .km-btn { margin-top: 4px; }
 @media (max-width: 760px) { .km-authm .km-abox { grid-template-columns: 1fr; } .km-aside { display: none; } .km-amain { padding: 22px 18px; } .km-ost { font-size: .7rem; } }
+.km-apps { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
+.km-store { display: inline-flex; align-items: center; gap: 10px; background: #000; color: #fff !important; border: 1px solid #333; border-radius: 10px; padding: 7px 14px; text-decoration: none; font: inherit; cursor: pointer; text-align: left; min-height: 46px; }
+.km-store small { display: block; font-size: .68rem; color: #bbb; line-height: 1; } .km-store span:last-child { font-weight: 700; line-height: 1.25; } .km-store span:first-child { font-size: 1.3rem; }
+.km-store:hover { background: #1f2937; }
+.km-socs { display: flex; gap: 8px; } .km-soc { width: 36px; height: 36px; border-radius: 50%; background: var(--km-red); color: #fff !important; display: grid !important; place-items: center; font-weight: 800; text-decoration: none; }
+.km-appbox { display: flex; justify-content: space-between; gap: 20px; align-items: center; } .km-appart { font-size: 6rem; }
+@media (max-width: 700px) { .km-appart { display: none; } }
+.km-foot .km-store { display: inline-flex !important; padding: 7px 14px; color: #fff !important; } .km-foot .km-apps { margin: 0; }
