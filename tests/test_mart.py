@@ -46,6 +46,87 @@ def static_checks():
     ok(not re.search(r"(aggregaterating|ratingvalue|reviewcount|\"offers\")", allh), "no ratings, reviews or offer schema on sample data")
 
 
+FAKE_AUTH = """
+let cur = null; const subs = [];
+const users = () => { try { return JSON.parse(localStorage.getItem('__fa_users') || '{}'); } catch (e) { return {}; } };
+const save = (u) => localStorage.setItem('__fa_users', JSON.stringify(u));
+const mk = (r) => ({ uid: r.uid, email: r.email, displayName: r.displayName || null, emailVerified: false, providerData: [{ providerId: r.provider || 'password' }] });
+const fire = () => subs.forEach((cb) => cb(cur));
+(() => { const s = localStorage.getItem('__fa_cur'); if (s) { const r = users()[s]; if (r) cur = mk(r); } })();
+const set = (r) => { cur = r ? mk(r) : null; if (r) localStorage.setItem('__fa_cur', r.email); else localStorage.removeItem('__fa_cur'); setTimeout(fire, 5); };
+export function getAuth() { return {}; }
+export function onAuthStateChanged(a, cb) { subs.push(cb); setTimeout(() => cb(cur), 10); }
+export async function signOut() { set(null); }
+export class GoogleAuthProvider {} export class RecaptchaVerifier {}
+export async function signInWithPopup() { const u = users(); u['g@x.com'] = u['g@x.com'] || { uid: 'G1', email: 'g@x.com', displayName: 'Gita Google', provider: 'google.com' }; save(u); set(u['g@x.com']); return { user: mk(u['g@x.com']) }; }
+export async function signInWithRedirect() {} export async function getRedirectResult() { return null; } export async function signInWithPhoneNumber() {} export async function deleteUser() {}
+export async function createUserWithEmailAndPassword(a, email, pw) {
+  const u = users(); if (u[email]) { const e = new Error('x'); e.code = 'auth/email-already-in-use'; throw e; }
+  u[email] = { uid: 'U' + Object.keys(u).length + 'X', email, pw }; save(u); set(u[email]); return { user: mk(u[email]) };
+}
+export async function signInWithEmailAndPassword(a, email, pw) { const r = users()[email]; if (!r || r.pw !== pw) { const e = new Error('x'); e.code = 'auth/invalid-credential'; throw e; } set(r); return { user: mk(r) }; }
+export async function updateProfile(user, d) { const u = users(); if (u[user.email]) { u[user.email].displayName = d.displayName; save(u); } }
+export async function sendEmailVerification() { window.__verifySent = (window.__verifySent || 0) + 1; }
+export async function sendPasswordResetEmail() {}
+"""
+
+
+async def auth_ctx(b):
+    ctx = await ctx_for(b)
+    await ctx.add_init_script("try{window.__store=JSON.parse(sessionStorage.getItem('__fs')||'{}')}catch(e){window.__store={}};addEventListener('pagehide',()=>{try{sessionStorage.setItem('__fs',JSON.stringify(window.__store))}catch(e){}})")
+    await ctx.route("https://www.gstatic.com/firebasejs/**/firebase-auth*", lambda r: r.fulfill(status=200, content_type="application/javascript", body=FAKE_AUTH))
+    return ctx
+
+
+async def auth_tests(b, base):
+    ctx = await auth_ctx(b); pg = await ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
+    await pg.goto(base + "/track-order/"); await pg.wait_for_timeout(900)
+    ok(await pg.locator("[data-track-gate]").is_visible() and await pg.locator("[data-track-list]").is_hidden(), "Track order asks to login when signed out")
+    await pg.click("[data-track-gate] [data-auth-open=signup]"); await pg.wait_for_timeout(200)
+    ok(await pg.locator("#km-auth").is_visible() and await pg.locator("[data-form=signup]").is_visible(), "Sign Up opens the sign-up form")
+    f = pg.locator("[data-form=signup]")
+    await f.locator("[name=fullname]").fill("Ravi Buyer"); await f.locator("[name=phone]").fill("12345"); await f.locator("[name=email]").fill("ravi@x.com")
+    await f.locator("[name=password]").fill("secret123"); await f.locator("[name=terms]").check(); await f.locator("button[type=submit]").click(); await pg.wait_for_timeout(200)
+    ok("valid 10-digit" in await pg.inner_text("[data-auth-msg]"), "sign-up rejects a bad mobile number")
+    await f.locator("[name=phone]").fill("9876511122"); await f.locator("button[type=submit]").click(); await pg.wait_for_timeout(1500)
+    ok(await pg.locator("#km-auth").is_hidden(), "sign-up succeeds and closes the pop-up")
+    prof = await pg.evaluate("Object.entries(window.__store).find(([k,v])=>k.startsWith('users/') && !k.includes('/',6)) || null")
+    ok(bool(prof) and prof[1].get("name") == "Ravi Buyer" and prof[1].get("phone") == "+919876511122" and await pg.evaluate("window.__verifySent") == 1, "profile saved and verification email sent")
+    ok("Hi, Ravi" in await pg.text_content(".km-loginbtn") and await pg.locator("[data-track-list]").is_visible(), "header greets the user and Track order unlocks")
+    # send a quote while logged in -> appears in Track order with status
+    d = await (await pg.request.get(base + "/assets/products.json")).json()
+    await pg.evaluate("p=>localStorage.setItem('km_cart', JSON.stringify([{id:p,q:3}]))", d[0]["id"])
+    await pg.goto(base + "/cart/"); await pg.wait_for_timeout(1300)
+    ok(await pg.locator("[data-cart-login]").is_hidden(), "cart login hint hidden when logged in")
+    f = pg.locator("#mart-rfq-form")
+    ok(await f.locator("[name=name]").input_value() == "Ravi Buyer" and await f.locator("[name=phone]").input_value() == "9876511122", f"quote form is prefilled from the profile {await f.locator('[name=name]').input_value()!r} {await f.locator('[name=phone]').input_value()!r}")
+    await f.locator("[name=city]").fill("Nagpur"); await f.locator("[name=consent]").check(); await f.locator("button[type=submit]").click(); await pg.wait_for_timeout(1800)
+    lead = await pg.evaluate("Object.values(window.__store).find(v=>v && v.form==='mart-rfq') || null")
+    ok(bool(lead) and str(lead.get("uid", "")).startswith("U"), "quote request is linked to the account")
+    await pg.goto(base + "/track-order/"); await pg.wait_for_timeout(1500)
+    ok(await pg.locator(".km-order").count() == 1 and "Request received" in await pg.inner_text(".km-obadge"), "Track order lists the order with status")
+    await pg.evaluate("Object.values(window.__store).forEach(v=>{ if (v && v.form==='mart-rfq') v.stage='submitted'; })")
+    await pg.evaluate("sessionStorage.setItem('__fs', JSON.stringify(window.__store))")
+    await pg.reload(); await pg.wait_for_timeout(1500)
+    ok("Quote sent" in await pg.inner_text(".km-obadge") and await pg.locator(".km-ost li.done").count() == 2, "status follows the CRM stage")
+    await pg.goto(base + "/account/"); await pg.wait_for_timeout(1500)
+    ok(await pg.locator("[data-acc-in]").is_visible() and await pg.input_value("#km-profile [name=fullname]") == "Ravi Buyer" and await pg.locator("[data-acc-orders] .km-order").count() == 1, "account page shows profile and orders")
+    await pg.fill("#km-profile [name=city]", "Pune"); await pg.click("#km-profile button[type=submit]"); await pg.wait_for_timeout(800)
+    ok("Saved" in await pg.inner_text("[data-profile-msg]"), "profile can be edited")
+    await pg.hover(".km-loginbtn"); await pg.click("[data-logout]"); await pg.wait_for_timeout(1200)
+    ok("Login Now" in await pg.text_content(".km-loginbtn") and await pg.locator("[data-acc-gate]").is_visible(), "logout works")
+    await pg.click(".km-loginbtn"); f = pg.locator("[data-form=login]")
+    await f.locator("[name=email]").fill("ravi@x.com"); await f.locator("[name=password]").fill("wrongpass"); await f.locator("button[type=submit]").click(); await pg.wait_for_timeout(400)
+    ok("not correct" in await pg.inner_text("[data-auth-msg]"), "wrong password is rejected")
+    await f.locator("[name=password]").fill("secret123"); await f.locator("button[type=submit]").click(); await pg.wait_for_timeout(1500)
+    ok(await pg.locator("#km-auth").is_hidden() and "Hi, Ravi" in await pg.text_content(".km-loginbtn"), "login with email and password works")
+    await pg.hover(".km-loginbtn"); await pg.click("[data-logout]"); await pg.wait_for_timeout(1200)
+    await pg.click(".km-loginbtn"); await pg.click("[data-google]"); await pg.wait_for_timeout(1500)
+    ok("Hi, Gita" in await pg.text_content(".km-loginbtn"), "Google sign-in creates a profile and logs in")
+    ok(not errs, f"no JavaScript errors in account flows {errs[:2]}")
+    await ctx.close()
+
+
 async def main():
     import functools, http.server, threading
     h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=HERE)
@@ -151,6 +232,7 @@ async def main():
             ok(await m.locator(".km-cart-l").is_visible(), f"cart icon visible at {w}px")
             await c2.close()
         ok(not errs, f"no JavaScript errors {errs[:2]}")
+        await auth_tests(b, base)
         await b.close()
     print(f"\n{len(P)} passed, {len(F)} failed")
 
