@@ -628,6 +628,17 @@
   const cf = document.getElementById("contact-form");
   if (cf) cf.addEventListener("submit", (e) => { e.preventDefault(); window.kwSubmitLead(cf, { form: "contact" }); });
   document.querySelectorAll(".lead-form").forEach((lf) => lf.addEventListener("submit", (e) => { e.preventDefault(); window.kwSubmitLead(lf); }));
+  // Quick call-back bar: mobile first, then name + consent, then save (never saved without both)
+  document.querySelectorAll(".qb-form").forEach((qb) => qb.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const s2 = qb.querySelector(".qb-step2"), btn = qb.querySelector(".qb-btn"), ph = qb.phone.value.replace(/\D/g, "");
+    let out = qb.querySelector(".cf-out");
+    if (!out) { out = document.createElement("div"); out.className = "cf-out"; out.setAttribute("role", "status"); out.setAttribute("aria-live", "polite"); qb.appendChild(out); }
+    if (ph.length < 10 || ph.length > 13) { out.innerHTML = '<p class="cf-err">Please enter a valid 10-digit mobile number.</p>'; return; }
+    if (s2.hidden) { s2.hidden = false; out.innerHTML = ""; btn.textContent = "Confirm call back"; qb.name.focus(); if (window.kwEvent) window.kwEvent("enquiry_form_start", { form: "quick-callback", product: qb.dataset.pkey || "" }); return; }
+    if ((qb.name.value || "").trim().length < 2) { out.innerHTML = '<p class="cf-err">Please enter your name.</p>'; return; }
+    window.kwSubmitLead(qb, { form: "quick-callback" });
+  }));
 
   /* ---------- Business loan offers: filters & sorting ---------- */
   const od = document.getElementById("offers-data");
