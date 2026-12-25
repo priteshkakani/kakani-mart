@@ -1913,3 +1913,11 @@ body { background: #fff; }
 .pr-dgrid{grid-template-columns:minmax(0,1fr) 380px}.pr-dside .form-row{grid-template-columns:1fr}@media(max-width:900px){.pr-dgrid{grid-template-columns:1fr}}
 .sy-sample-note .pr-sample{position:static;display:inline-block;padding:1px 6px}.sy-list>*{flex-shrink:0}
 .sy-gal .pr-hero-img,.sy-gal .sy-th{position:relative;overflow:hidden}.sy-gal .pr-sample{position:absolute;top:10px;left:10px}.pr-dside h2{font-size:22px;line-height:1.25}.sy-dtitle{font-size:24px;font-weight:700;color:#0f172a;margin:0}
+/* Mobile: closed Support menu must stay hidden (the .sp-menu grid rule was overriding .dd-menu display:none) */
+@media (max-width: 980px) { .nav-dd.sp-dd:not(.is-open) .sp-menu { display: none !important; } }
+/* Mobile: compact top bar so the hero and its call-to-action appear sooner */
+@media (max-width: 600px) { .topbar .tb-partner, .topbar .tb-app { display: none !important; } .topbar-inner { padding: .3rem 0; } }
+.btn-wa { background: #25d366; color: #0b2540 !important; border: 0; font-weight: 700; }
+.btn-wa:hover { background: #1ebe5b; }
+.kwh-links { margin: .9rem 0 0; font-size: .92rem; } .kwh-links a { color: #bfe3dc; text-decoration: underline; text-underline-offset: 3px; }
+#get-started { scroll-margin-top: 90px; }

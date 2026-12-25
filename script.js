@@ -507,6 +507,7 @@
     if (!d.get("consent")) { out.innerHTML = '<p class="cf-err">Please tick the consent box before sending your enquiry.</p>'; return; }
     try { const last = +localStorage.getItem("kw_last_submit") || 0; if (Date.now() - last < 20000) { out.innerHTML = '<p class="cf-err">Please wait a few seconds before sending another enquiry.</p>'; return; } } catch (e) {}
     const ref = newLeadId();
+    if (window.kwEvent) window.kwEvent("enquiry_form_submit", { form: form.dataset.kind || form.id || "form", product: form.dataset.pkey || "" });
     const rec = { ...Object.fromEntries(d.entries()), ...(window.kwSource ? window.kwSource() : {}), channel: "form", form: form.dataset.kind || form.id || "form",
       page: document.title.split(" | ")[0], pkey: form.dataset.pkey || "", leadId: ref, consent: d.get("consent") === "on", consentVersion: CONSENT_VERSION, ...extra };
     delete rec.website;
@@ -523,7 +524,12 @@
         <div class="cf-actions"><a class="btn btn-primary" href="${waLink(ref, escH(name), what)}" target="_blank" rel="noopener noreferrer">Continue on WhatsApp (optional)</a>
         <a class="text-link" href="/expert-call/">Book a call with Pritesh →</a></div></div>`;
       if (window.kwTrack) window.kwTrack("lead_saved", form.dataset.kind || "form");
-      if (window.kwEvent) window.kwEvent("generate_lead", { form: form.dataset.kind || form.id, product: form.dataset.pkey || "" });
+      if (window.kwEventOnce) {
+        const ep = { form: form.dataset.kind || form.id || "form", product: form.dataset.pkey || "" };
+        window.kwEventOnce("enquiry_form_success", ref, ep);
+        window.kwEventOnce("generate_lead", ref, ep); // kept for continuity with older reports (not a key event)
+        if ((form.dataset.kind || "") === "expert") window.kwEventOnce("consultation_booked", ref, ep);
+      }
       return;
     }
     if (res.code === "denied") {
@@ -815,7 +821,7 @@
   // Form starts: first interaction with an enquiry form (no field values are sent)
   document.addEventListener("focusin", (e) => {
     const f = e.target.closest && e.target.closest(".lead-form, #contact-form");
-    if (f && !f.dataset.started) { f.dataset.started = "1"; (window.kwEvent || (() => {}))("form_start", { form: f.dataset.kind || f.id, product: f.dataset.pkey || "" }); }
+    if (f && !f.dataset.started) { f.dataset.started = "1"; (window.kwEvent || (() => {}))("enquiry_form_start", { form: f.dataset.kind || f.id, product: f.dataset.pkey || "" }); }
   });
 })();
 
