@@ -1945,3 +1945,16 @@ body { background: #fff; }
 .kwh-intents a { padding: .45rem .85rem; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: .92rem; }
 .kwh-intents .ki-1 { background: #fff; color: #0f3d5e; }
 .kwh-intents .ki-2 { border: 1px solid rgba(255,255,255,.6); color: inherit; }
+.calc-group { margin: 2rem 0 1rem; font-size: 1.25rem; } .calc-group:first-child { margin-top: 0; }
+.blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.blog-card { display: block; background: #fff; border: 1px solid #e3e9ef; border-radius: 12px; padding: 1.1rem 1.2rem; text-decoration: none; color: inherit; }
+.blog-card:hover { border-color: #0f3d5e; }
+.blog-card h3 { font-size: 1.05rem; margin: .35rem 0 .4rem; }
+.blog-card p { font-size: .92rem; margin: 0; color: #4a5866; }
+.blog-cat { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: #8a6d1f; font-weight: 600; }
+.blog-meta { opacity: .85; font-size: .92rem; }
+.blog-body { font-size: 1.05rem; line-height: 1.75; }
+.blog-body h2 { margin: 2rem 0 .7rem; font-size: 1.35rem; }
+.blog-body ul { padding-left: 1.2rem; } .blog-body li { margin-bottom: .4rem; }
+.blog-lede { font-size: 1.15rem; }
+.blog-tools { margin-top: 2.2rem; }
