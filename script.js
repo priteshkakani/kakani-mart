@@ -240,6 +240,9 @@
       fields: [{ id: "eq", label: "Equity mutual fund value", min: 0, max: 50000000, step: 10000, value: 1000000, fmt: inr }, { id: "eqltv", label: "Lender's LTV on equity funds", min: 30, max: 60, step: 5, value: 50, fmt: (v) => v + "%" }, { id: "dt", label: "Debt mutual fund value", min: 0, max: 50000000, step: 10000, value: 0, fmt: inr }, { id: "dtltv", label: "Lender's LTV on debt funds", min: 50, max: 90, step: 5, value: 80, fmt: (v) => v + "%" }, { id: "rate", label: "Interest rate (p.a.)", min: 8, max: 18, step: 0.25, value: 10.5, fmt: (v) => v.toFixed(2) + "%" }],
       run: ({ eq, eqltv, dt, dtltv, rate }) => { const lim = eq * eqltv / 100 + dt * dtltv / 100; return { main: ["Indicative credit limit", lim], rows: [["Monthly interest if fully used", lim * rate / 1200], ["Note", null, "Your units stay invested but are pledged. If their value falls, the lender may ask for more security or sell units."]] }; } },
     // ---- loan cost tools
+    prepay: {
+      fields: [{ id: "bal", label: "Outstanding loan", min: 100000, max: 50000000, step: 50000, value: 3000000, fmt: inr }, { id: "rate", label: "Interest rate (p.a.)", min: 6, max: 24, step: 0.05, value: 8.75, fmt: (v) => v.toFixed(2) + "%" }, { id: "m", label: "Remaining tenure", min: 12, max: 360, step: 12, value: 216, fmt: (v) => Math.round(v / 12) + " yrs" }, { id: "pre", label: "One-time prepayment now", min: 0, max: 10000000, step: 10000, value: 300000, fmt: inr }, { id: "yr", label: "Extra prepayment every year", min: 0, max: 2000000, step: 5000, value: 0, fmt: inr }],
+      run: ({ bal, rate, m, pre, yr }) => { const e = EMI(bal, rate, m), base = e * m - bal; let b = Math.max(bal - pre, 0), k = 0, int = 0; const r = rate / 1200; while (b > 0.5 && k < 1200) { const i = b * r; int += i; b = b + i - e; k++; if (k % 12 === 0 && yr) b = Math.max(b - yr, 0); } const save = base - int; return { main: ["Interest saved", Math.max(save, 0)], rows: [["Interest without prepayment", base], ["Interest with prepayment", int], ["Loan ends earlier by", null, Math.floor((m - k) / 12) + " yrs " + ((m - k) % 12) + " months"], ["Same EMI", e], ["Charges", null, "No prepayment charges on floating-rate loans to individuals; fixed-rate and business loans may charge."]] }; } },
     flat: {
       fields: [{ id: "amt", label: "Loan amount", min: 10000, max: 10000000, step: 10000, value: 500000, fmt: inr }, { id: "rate", label: "Flat interest rate (p.a.)", min: 1, max: 30, step: 0.25, value: 8, fmt: (v) => v.toFixed(2) + "%" }, { id: "yrs", label: "Tenure", min: 1, max: 10, step: 1, value: 3, fmt: (v) => v + " yrs" }],
       run: ({ amt, rate, yrs }) => { const n = yrs * 12, emi = (amt + amt * rate / 100 * yrs) / n, red = RATEFOR(amt, emi, n); return { main: ["Equivalent reducing-balance rate", null, red.toFixed(2) + "% p.a."], rows: [["EMI at the flat rate", emi], ["Total interest", emi * n - amt], ["What it means", null, "A " + rate + "% flat rate costs the same as about " + red.toFixed(2) + "% on a reducing balance."]] }; } },
@@ -475,6 +478,9 @@
       car: ["/insurance/car-insurance-add-ons/", "See Car Insurance Add-ons"], bike: ["/insurance/two-wheeler-insurance/", "Explore Bike Insurance"],
       tax: ["/services/elss-tax-saving/", "Start a ₹5,000 monthly ELSS SIP"], elig: ["/loans/", "Explore loan guides"] }[active] || ["/portfolio-planning/#apply", "Plan This With Us"];
     html += `<a class="btn btn-accent" href="${CTA[0]}">${CTA[1]}</a>`;
+    const nm = (document.querySelector("h1") || {}).textContent || "calculator";
+    const head = r.main[0] + ": " + (r.main[1] === null ? r.main[2] : inr(r.main[1]));
+    html += ` <a class="btn btn-wa calc-wa" target="_blank" rel="noopener" href="https://wa.me/918618302179?text=${encodeURIComponent("Hi Pritesh, I used the " + nm.trim() + " on kakaniwealth.com. " + head + ". Can we discuss?")}">Discuss this on WhatsApp</a>`;
     result.innerHTML = html;
   };
 
