@@ -2037,3 +2037,14 @@ body { background: #fff; }
 .ph-issues li, .ph-good li { margin-bottom: .4rem; }
 @media (max-width: 600px) { .fp-goal { grid-template-columns: 1fr 1fr; } .fp-gk { grid-column: 1 / -1; } }
 @media print { .site-header, .site-footer, #apply, .faq, .fp-nav, .fp-top, .page-hero, .disclaimer { display: none !important; } }
+.footer-seo { background: #0b2235; color: #c9d6e2; padding: 2rem 0 1rem; font-size: .88rem; border-bottom: 1px solid rgba(255,255,255,.08); }
+.fs-row { display: grid; grid-template-columns: 220px 1fr; gap: .4rem 1.5rem; padding: .7rem 0; border-top: 1px solid rgba(255,255,255,.06); }
+.fs-row h3 { margin: 0; font-size: .95rem; color: #fff; font-weight: 600; }
+.fs-row p { margin: 0; line-height: 1.9; } .fs-row a { color: #c9d6e2; text-decoration: none; white-space: nowrap; }
+.fs-row a:hover { color: #fff; text-decoration: underline; }
+.fs-row p a:not(:last-child)::after { content: "|"; margin: 0 .55rem; color: rgba(255,255,255,.25); }
+.fs-plain { color: #c9d6e2; }
+@media (max-width: 760px) { .fs-row { grid-template-columns: 1fr; } .fs-row a { white-space: normal; } }
+.hs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; } .hs-sec h2 { font-size: 1.1rem; } .hs-sec ul { padding-left: 1.1rem; margin: 0; } .hs-sec li { margin: .25rem 0; }
+.fs-row { grid-template-columns: 220px minmax(0, 1fr); } .fs-row p { display: block; white-space: normal; min-width: 0; overflow-wrap: anywhere; } .fs-row a { display: inline; }
+@media (max-width: 760px) { .fs-row { grid-template-columns: minmax(0, 1fr); } }
