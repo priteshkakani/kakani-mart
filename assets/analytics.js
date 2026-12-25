@@ -42,7 +42,7 @@ window.KW_ANALYTICS = {
   const productView = () => {
     const m = document.querySelector("main[data-product]"), f = document.querySelector("form[data-pkey]");
     const key = (m && m.dataset.product) || (f && f.dataset.pkey) || "";
-    if (key && /^\/(mutual-funds|services|bonds|fixed-deposits|insurance|loans|credit-cards|nps|pms|aif|sif|investments)\//.test(location.pathname)) window.kwEventOnce("product_view", location.pathname, { product: key });
+    if (key && /^\/(mutual-funds|services|bonds|fixed-deposits|insurance|loans|credit-cards|nps|pms|aif|sif|investments|start-a-sip|invest-lump-sum|explore-fixed-deposits|invest-in-bonds|understand-pms|compare-home-loans)\//.test(location.pathname)) window.kwEventOnce("product_view", location.pathname, { product: key });
   };
   let loaded = false;
   const load = () => {
