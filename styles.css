@@ -2008,3 +2008,4 @@ body { background: #fff; }
 .blog-body > .blog-thumb { margin-bottom: 1.2rem; }
 .blog-layout .blog-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 @media (max-width: 980px) { .blog-layout { grid-template-columns: minmax(0, 1fr); } .blog-side { position: static; } }
+.blog-more { margin: .6rem 0 0; font-weight: 600; } .calc-group a { text-decoration: none; color: inherit; }
