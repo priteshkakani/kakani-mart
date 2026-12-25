@@ -14,16 +14,27 @@ window.KW_ANALYTICS = {
   const KEY = "kw_consent";
   let state = null; try { state = localStorage.getItem(KEY); } catch (e) {}
   window.dataLayer = window.dataLayer || [];
-  const ALLOWED = ["page", "form", "product", "label", "status", "step", "method", "link_type"];
+  const ALLOWED = ["page", "form", "product", "label", "status", "step", "method", "link_type", "landing_page"];
+  // First page of the visit (path only, no query string) so conversions can be tied to the landing page.
+  let landing = ""; try { landing = sessionStorage.getItem("kw_landing") || ""; if (!landing) { landing = location.pathname; sessionStorage.setItem("kw_landing", landing); } } catch (e) { landing = location.pathname; }
+  const sent = new Set();
   window.kwEvent = (name, params = {}) => {
     if (state !== "yes" || !on) return;
-    const p = { page: location.pathname };
+    const p = { page: location.pathname, landing_page: landing };
     ALLOWED.forEach((k) => { if (params[k] != null) p[k] = String(params[k]).slice(0, 60); });
     window.dataLayer.push({ event: name, ...p });
     if (window.gtag) window.gtag("event", name, p);
     if (window.clarity) window.clarity("event", name);
-    if (window.fbq && name === "generate_lead") window.fbq("track", "Lead");
-    if (window.gtag && A.ads && A.adsLeadLabel && name === "generate_lead") window.gtag("event", "conversion", { send_to: `${A.ads}/${A.adsLeadLabel}` });
+    if (window.fbq && name === "enquiry_form_success") window.fbq("track", "Lead");
+    if (window.gtag && A.ads && A.adsLeadLabel && name === "enquiry_form_success") window.gtag("event", "conversion", { send_to: `${A.ads}/${A.adsLeadLabel}` });
+  };
+  // Fire an event at most once for a given key (e.g. one success per lead reference, one calculator_used per page).
+  window.kwEventOnce = (name, key, params) => { const k = name + "|" + key; if (sent.has(k)) return; sent.add(k); window.kwEvent(name, params); };
+  // product_view: product and service pages carry a product key on their enquiry form or a data-product on <main>.
+  const productView = () => {
+    const m = document.querySelector("main[data-product]"), f = document.querySelector("form[data-pkey]");
+    const key = (m && m.dataset.product) || (f && f.dataset.pkey) || "";
+    if (key && /^\/(mutual-funds|services|bonds|fixed-deposits|insurance|loans|credit-cards|nps|pms|aif|sif|investments)\//.test(location.pathname)) window.kwEventOnce("product_view", location.pathname, { product: key });
   };
   const load = () => {
     if (A.gtm) {
@@ -42,6 +53,7 @@ window.KW_ANALYTICS = {
       (function (c, l, a, r, i, t, y) { c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); }; t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i; y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, document, "clarity", "script", A.clarity);
       window.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "granted" });
     }
+    setTimeout(productView, 0);
     if (A.metaPixel) {
       !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
       window.fbq("init", A.metaPixel); window.fbq("track", "PageView");
@@ -63,8 +75,7 @@ window.KW_ANALYTICS = {
   }, true);
   document.addEventListener("input", (e) => {
     const f = e.target.closest && e.target.closest(".calc, [data-calc], .calculator, form.calc-form"); if (!f) return;
-    const k = "calc:" + location.pathname; if (once.has(k)) return; once.add(k);
-    window.kwEvent("calculator_use", { label: (document.title || "").split("|")[0].trim().slice(0, 40) });
+    window.kwEventOnce("calculator_used", location.pathname, { label: (document.title || "").split("|")[0].trim().slice(0, 40) });
   });
   if (!on) return;
   if (state === "yes") { load(); return; }

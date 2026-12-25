@@ -120,6 +120,7 @@ async function start() {
       for (const item of pending) {
         if (item.record.consent !== true) continue;
         const res = await saveLead(item.record);
+        if (res.ok && window.kwEventOnce) window.kwEventOnce("enquiry_form_success", item.record.leadId || "", { form: (item.record.form || "form") + " (retried)", product: item.record.pkey || "" });
         if (!res.ok && res.code === "error") left.push(item);
       }
       left.length ? localStorage.setItem("kw_pending", JSON.stringify(left.slice(-5))) : localStorage.removeItem("kw_pending");
