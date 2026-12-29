@@ -2086,3 +2086,6 @@ body { background: #fff; }
 .fa-wrap { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
 .fa-side { position: sticky; top: 90px; } .fa-card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.3rem; }
 @media (max-width: 900px) { .fa-wrap { grid-template-columns: minmax(0, 1fr); } .fa-side { position: static; } }
+.data-src { margin-top: 1.4rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.2rem; }
+.data-src h3 { margin: 0 0 .6rem; } .data-src th { width: 32%; text-align: left; vertical-align: top; }
+@media (max-width: 760px) { .data-src th { width: auto; } }
