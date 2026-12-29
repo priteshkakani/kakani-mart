@@ -2067,3 +2067,19 @@ body { background: #fff; }
 .oa-req label { display: grid; gap: .3rem; } .oa-small { color: var(--ink-soft); font-size: .9rem; margin: 0; }
 @media (max-width: 860px) { .oa-wrap { grid-template-columns: minmax(0, 1fr); } .oa-body { padding-left: .2rem; } }
 .oa-req[hidden], .oa-app[hidden], .oa-gate[hidden] { display: none !important; }
+/* FD trust: promises, DICGC, guides */
+.pm-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
+.pm-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem 1.1rem; box-shadow: var(--shadow); }
+.pm-ic { width: 3rem; height: 3rem; border-radius: 50%; background: #e7f4f2; color: var(--teal); display: grid; place-items: center; margin-bottom: .7rem; }
+.pm-card h3 { margin: 0 0 .4rem; font-size: 1.1rem; } .pm-card p { margin: 0; color: var(--ink-soft); font-size: .93rem; line-height: 1.55; }
+.dicgc-wrap { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+.dicgc-points { line-height: 1.7; padding-left: 1.1rem; }
+.dicgc-calc { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.4rem; display: grid; gap: .8rem; }
+.dicgc-calc label { display: grid; gap: .3rem; font-size: .93rem; } .dicgc-calc input { padding: .65rem .8rem; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+.dicgc-out { background: #f7f5f0; border-radius: 10px; padding: .9rem 1rem; } .dicgc-out p { margin: .2rem 0; }
+.dc-big { font-size: 1.4rem; font-weight: 700; color: var(--teal); } .dc-warn { color: #9a3b00; } .dc-ok { color: #0b6b4f; }
+.fd-guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem 1.5rem; }
+.fd-guide-grid a { padding: .55rem 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; } .fd-guide-grid a:hover { color: var(--teal); }
+.steps-ol { padding-left: 1.3rem; line-height: 1.75; } .steps-ol li { margin-bottom: .35rem; }
+@media (max-width: 1100px) { .pm-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .pm-grid, .dicgc-wrap, .fd-guide-grid { grid-template-columns: minmax(0, 1fr); } }
