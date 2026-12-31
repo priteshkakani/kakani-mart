@@ -2089,3 +2089,10 @@ body { background: #fff; }
 .data-src { margin-top: 1.4rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.2rem; }
 .data-src h3 { margin: 0 0 .6rem; } .data-src th { width: 32%; text-align: left; vertical-align: top; }
 @media (max-width: 760px) { .data-src th { width: auto; } }
+.tx-tool { display: grid; gap: .8rem; } .tx-tool label { display: grid; gap: .3rem; font-size: .93rem; }
+.tx-tool input, .tx-tool select { padding: .65rem .8rem; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: #fff; }
+.tx-out { margin-top: 1rem; background: #f7f5f0; border-radius: 10px; padding: 1rem; } .tx-out table { margin-top: .5rem; }
+.tx-trust { grid-template-columns: repeat(4, minmax(0, 1fr)); } .tick-list { line-height: 1.8; }
+@media (max-width: 900px) { .tx-trust { grid-template-columns: minmax(0, 1fr); } }
+.fa-wrap > * { min-width: 0; } .fa-card .form-row { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } @media (max-width: 520px) { .fa-card .form-row { grid-template-columns: minmax(0,1fr); } }
+.fa-card form, .fa-card label { min-width: 0; } .fa-card select, .fa-card input { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
