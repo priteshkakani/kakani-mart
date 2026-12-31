@@ -2096,3 +2096,5 @@ body { background: #fff; }
 @media (max-width: 900px) { .tx-trust { grid-template-columns: minmax(0, 1fr); } }
 .fa-wrap > * { min-width: 0; } .fa-card .form-row { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } @media (max-width: 520px) { .fa-card .form-row { grid-template-columns: minmax(0,1fr); } }
 .fa-card form, .fa-card label { min-width: 0; } .fa-card select, .fa-card input { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
+.gl-list { display: grid; gap: .2rem; } .gl-item { padding: .8rem 0; border-bottom: 1px solid var(--line); } .gl-item dt { font-weight: 700; } .gl-item dd { margin: .25rem 0 0; color: var(--ink-soft); }
+.tx-gl { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 1rem; } @media (max-width: 760px) { .tx-gl { grid-template-columns: minmax(0, 1fr); } }
